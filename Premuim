@@ -1,0 +1,85 @@
+local p = game:GetService("Players").LocalPlayer
+local ts = game:GetService("TweenService")
+local sg = game:GetService("CoreGui")
+
+-- [[ CLEANUP ]] --
+if sg:FindFirstChild("Pharmacii_Splash") then sg.Pharmacii_Splash:Destroy() end
+
+local SplashGui = Instance.new("ScreenGui", sg)
+SplashGui.Name = "Pharmacii_Splash"
+
+-- [[ MAIN BOX ]] --
+local MainBox = Instance.new("Frame", SplashGui)
+MainBox.Size = UDim2.new(0, 450, 0, 450)
+MainBox.Position = UDim2.new(0.5, -225, 0.5, -225)
+MainBox.BackgroundColor3 = Color3.fromRGB(12, 12, 14)
+MainBox.BackgroundTransparency = 1 -- Start invisible for fade-in
+MainBox.BorderSizePixel = 0
+Instance.new("UICorner", MainBox).CornerRadius = UDim.new(0, 15)
+
+local Stroke = Instance.new("UIStroke", MainBox)
+Stroke.Color = Color3.fromRGB(255, 0, 50)
+Stroke.Thickness = 3
+Stroke.Transparency = 1
+
+-- [[ AVATAR & TEXT ]] --
+local Avatar = Instance.new("ImageLabel", MainBox)
+Avatar.Size = UDim2.new(0, 150, 0, 150)
+Avatar.Position = UDim2.new(0.5, -75, 0.2, 0)
+Avatar.BackgroundTransparency = 1
+Avatar.ImageTransparency = 1
+Avatar.Image = game:GetService("Players"):GetUserThumbnailAsync(p.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size420x420)
+Instance.new("UICorner", Avatar).CornerRadius = UDim.new(1, 0)
+
+local WelcomeLabel = Instance.new("TextLabel", MainBox)
+WelcomeLabel.Size = UDim2.new(1, 0, 0, 50)
+WelcomeLabel.Position = UDim2.new(0, 0, 0.6, 0)
+WelcomeLabel.BackgroundTransparency = 1
+WelcomeLabel.Text = "Welcome, " .. p.DisplayName
+WelcomeLabel.TextColor3 = Color3.new(1, 1, 1)
+WelcomeLabel.Font = "GothamBold"
+WelcomeLabel.TextSize = 28
+WelcomeLabel.TextTransparency = 1
+
+local EnjoyLabel = Instance.new("TextLabel", MainBox)
+EnjoyLabel.Size = UDim2.new(1, 0, 0, 40)
+EnjoyLabel.Position = UDim2.new(0, 0, 0.75, 0)
+EnjoyLabel.BackgroundTransparency = 1
+EnjoyLabel.Text = "Enjoy Pharmacii Hub"
+EnjoyLabel.TextColor3 = Color3.fromRGB(255, 0, 50)
+EnjoyLabel.Font = "Gotham"
+EnjoyLabel.TextSize = 22
+EnjoyLabel.TextTransparency = 1
+
+-- [[ ANIMATION LOGIC ]] --
+local function RunSplash()
+    -- 1. Fade in Main UI elements immediately
+    ts:Create(MainBox, TweenInfo.new(0.8), {BackgroundTransparency = 0}):Play()
+    ts:Create(Stroke, TweenInfo.new(0.8), {Transparency = 0}):Play()
+    ts:Create(Avatar, TweenInfo.new(0.8), {ImageTransparency = 0}):Play()
+    ts:Create(WelcomeLabel, TweenInfo.new(0.8), {TextTransparency = 0}):Play()
+    
+    -- 2. Wait exactly 2 seconds as requested
+    task.wait(2)
+    
+    -- 3. Fade in the "Enjoy" word
+    ts:Create(EnjoyLabel, TweenInfo.new(0.8), {TextTransparency = 0}):Play()
+    
+    -- 4. Brief pause so they can read it
+    task.wait(1.5)
+    
+    -- 5. Fade out everything
+    ts:Create(MainBox, TweenInfo.new(0.8), {BackgroundTransparency = 1}):Play()
+    ts:Create(Stroke, TweenInfo.new(0.8), {Transparency = 1}):Play()
+    ts:Create(Avatar, TweenInfo.new(0.8), {ImageTransparency = 1}):Play()
+    ts:Create(WelcomeLabel, TweenInfo.new(0.8), {TextTransparency = 1}):Play()
+    ts:Create(EnjoyLabel, TweenInfo.new(0.8), {TextTransparency = 1}):Play()
+    
+    task.wait(0.8)
+    SplashGui:Destroy()
+    
+    -- 6. Execute your GitHub Script
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/jamalyoung373739-bit/Pharmacii-Hub/refs/heads/main/Pharmacii"))()
+end
+
+RunSplash()
